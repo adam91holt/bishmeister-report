@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥 The Bishmeister Report - Official Crypto Disaster Zone 🔥</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0a;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0505 50%, #0a0a0a 100%);
+    position: relative;
+    padding: 2rem;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ff0000' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+
+  .fire-emoji {
+    font-size: 4rem;
+    animation: bounce 1s infinite alternate;
+  }
+
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-15px); }
+  }
+
+  .hero h1 {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(3rem, 8vw, 6rem);
+    color: #ff3333;
+    text-shadow: 0 0 40px rgba(255,0,0,0.5), 0 0 80px rgba(255,0,0,0.2);
+    letter-spacing: 3px;
+    margin: 1rem 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero .subtitle {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: #888;
+    max-width: 600px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero .subtitle span {
+    color: #ff6b6b;
+    font-weight: 700;
+  }
+
+  .ubi-badge {
+    margin-top: 2rem;
+    background: linear-gradient(135deg, #ff3333, #cc0000);
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    display: inline-block;
+    animation: pulse 2s infinite;
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,51,51,0.4); }
+    50% { box-shadow: 0 0 0 20px rgba(255,51,51,0); }
+  }
+
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    padding: 3rem 2rem;
+    background: #111;
+    border-top: 2px solid #ff3333;
+    border-bottom: 2px solid #ff3333;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Bangers', cursive;
+    font-size: 3rem;
+    color: #ff3333;
+    display: block;
+  }
+
+  .stat-label {
+    color: #888;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+
+  .section-title {
+    font-family: 'Bangers', cursive;
+    font-size: 2.5rem;
+    color: #ff3333;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, #ff3333, #330000);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+    background: #151515;
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+  }
+
+  .timeline-item:hover {
+    border-color: #ff3333;
+    transform: translateX(5px);
+    box-shadow: 0 0 30px rgba(255,0,0,0.1);
+  }
+
+  .timeline-item::before {
+    content: '💀';
+    position: absolute;
+    left: -33px;
+    top: 1.5rem;
+    font-size: 1.2rem;
+  }
+
+  .timeline-date {
+    color: #ff6b6b;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .timeline-title {
+    font-size: 1.2rem;
+    font-weight: 900;
+    margin: 0.5rem 0;
+  }
+
+  .timeline-desc {
+    color: #999;
+    line-height: 1.6;
+  }
+
+  .timeline-loss {
+    display: inline-block;
+    background: rgba(255,0,0,0.15);
+    color: #ff4444;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-top: 0.5rem;
+  }
+
+  .quotes-section {
+    background: #111;
+  }
+
+  .quote-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+
+  .quote-card {
+    background: #1a1a1a;
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: relative;
+  }
+
+  .quote-card::before {
+    content: '"';
+    font-family: 'Bangers', cursive;
+    font-size: 4rem;
+    color: #ff3333;
+    position: absolute;
+    top: -5px;
+    left: 15px;
+    opacity: 0.3;
+  }
+
+  .quote-text {
+    font-style: italic;
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    padding-top: 1rem;
+  }
+
+  .quote-context {
+    color: #666;
+    font-size: 0.8rem;
+  }
+
+  .portfolio-section {
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+
+  .portfolio-pie {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: conic-gradient(
+      #ff3333 0deg 120deg,
+      #ff6b6b 120deg 200deg,
+      #cc0000 200deg 280deg,
+      #990000 280deg 330deg,
+      #ffaa00 330deg 360deg
+    );
+    margin: 2rem auto;
+    position: relative;
+    box-shadow: 0 0 60px rgba(255,0,0,0.2);
+  }
+
+  .portfolio-pie::after {
+    content: '📉';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+    background: #0a0a0a;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: #aaa;
+  }
+
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .rules-section {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+
+  .rule {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: #151515;
+    border-radius: 10px;
+    border-left: 3px solid #ff3333;
+  }
+
+  .rule-num {
+    font-family: 'Bangers', cursive;
+    font-size: 2rem;
+    color: #ff3333;
+    min-width: 40px;
+  }
+
+  .rule-text {
+    color: #ccc;
+    line-height: 1.5;
+    padding-top: 0.3rem;
+  }
+
+  .ticker {
+    background: #ff3333;
+    color: #fff;
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .ticker-content {
+    display: inline-block;
+    animation: scroll 30s linear infinite;
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(100vw); }
+    to { transform: translateX(-100%); }
+  }
+
+  .footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: #050505;
+    border-top: 1px solid #222;
+  }
+
+  .footer p {
+    color: #444;
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer .credit {
+    color: #ff3333;
+    font-weight: 700;
+  }
+
+  .counter-section {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: #0d0d0d;
+  }
+
+  .counter-label {
+    font-size: 1.2rem;
+    color: #888;
+    margin-bottom: 1rem;
+  }
+
+  .counter {
+    font-family: 'Bangers', cursive;
+    font-size: 5rem;
+    color: #ff3333;
+  }
+
+  .counter-sub {
+    color: #555;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+  }
+
+  .group-msg {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .group-msg h2 {
+    font-family: 'Bangers', cursive;
+    font-size: 2rem;
+    color: #ff3333;
+    margin-bottom: 1rem;
+  }
+
+  .group-msg p {
+    color: #888;
+    line-height: 1.8;
+    font-size: 1.1rem;
+  }
+
+  .group-msg .names {
+    color: #ff6b6b;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<!-- Breaking News Ticker -->
+<div class="ticker">
+  <span class="ticker-content">
+    🚨 BREAKING: BISHMEISTER PORTFOLIO DOWN 98% ON HYDROGEN — BABY FLOKI BILLIONAIRE TOKENS STILL "GOING TO THE MOON" — HAWK TUAH COIN: $500M IN, NOW WORTHLESS — BISHOP CONFIRMS: "ALWAYS SELL AT ALL TIME LOWS, IT'S NEVER FAILED ME" — XRP PLUMMETS MOMENTS AFTER BISH BUYS — NUCLEAR POWER PLANT EMPLOYEE SOMEHOW WORSE AT PICKING STOCKS THAN PICKING URANIUM — SHIBA INU: STILL WAITING FOR $0.000000001 🚨
+  </span>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="fire-emoji">🔥</div>
+  <h1>THE BISHMEISTER REPORT</h1>
+  <p class="subtitle">
+    A comprehensive analysis of <span>Michael Bishop's</span> legendary ability to lose money in every asset class known to mankind — compiled by the Crypto Train WhatsApp group for public record.
+  </p>
+  <div class="ubi-badge">📍 CURRENT STATUS: Waiting for UBI in Streetly</div>
+</section>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-number">-98%</span>
+    <span class="stat-label">Hydrogen Stocks ROI</span>
+  </div>
+  <div class="stat">
+    <span class="stat-number">18M</span>
+    <span class="stat-label">Shiba Inu Tokens (Still Holding)</span>
+  </div>
+  <div class="stat">
+    <span class="stat-number">$0</span>
+    <span class="stat-label">Hawk Tuah Coin Value</span>
+  </div>
+  <div class="stat">
+    <span class="stat-number">100%</span>
+    <span class="stat-label">Reverse Indicator Accuracy</span>
+  </div>
+</div>
+
+<!-- Investment Timeline of Disasters -->
+<section class="section">
+  <h2 class="section-title">💀 Timeline of Financial Disasters</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-date">2021 - The Golden Era of Pain</div>
+      <div class="timeline-title">Bought Cardano at All-Time High</div>
+      <div class="timeline-desc">Like a moth to a flame, Bish timed his Cardano buy at the absolute peak. "I need it to go up another 30p to break even" — a cry echoed through 2024. Still waiting.</div>
+      <span class="timeline-loss">📉 Down bad since 2021</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Sometime in the Dark Ages</div>
+      <div class="timeline-title">Hydrogen Stocks: Plug Power & ITM</div>
+      <div class="timeline-desc">"I thought it was hydrogen so invested like 500 quid in some hydrogen I'm down 98%." Five hundred pounds. Ninety-eight percent loss. He didn't even get the sector right. The man bet on hydrogen when the world chose electricity.</div>
+      <span class="timeline-loss">📉 -98% — Only £10 left</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">March 2024</div>
+      <div class="timeline-title">Baby Floki Billionaire Tokens</div>
+      <div class="timeline-desc">"My baby floki billionaire tokens are up 10%! Do I quit my job now or wait?" Ross Patrick's response: "Baby floki 😂 ffs b-boy." The man literally bought a coin with "baby" in the name and considered retirement.</div>
+      <span class="timeline-loss">📉 Status: Unknown (he stopped checking)</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">March 2024</div>
+      <div class="timeline-title">The Sell Half Incident</div>
+      <div class="timeline-desc">Adam told him to sell half. He didn't. It plummeted. "Why didn't I sell half 😭😭" Next day in the group: silence. Then Ross blames Bish for ruining his night. Classic.</div>
+      <span class="timeline-loss">📉 Could've had half. Got nothing.</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">December 2024</div>
+      <div class="timeline-title">The Sell High, Buy Higher Strategy</div>
+      <div class="timeline-desc">"Sell now and then buy back in, it's a high risk strategy but when have I ever got it wrong" — Michael Bishop, who has literally always got it wrong. Sold XRP at the top "for once" then announced his plan to buy back in. At a higher price. Naturally.</div>
+      <span class="timeline-loss">📉 The one time he sold right, he bought back wrong</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">December 2024</div>
+      <div class="timeline-title">Hawk Tuah Meme Coin</div>
+      <div class="timeline-desc">$500 million went in. Now worthless. Bish's review: "That's my kind of investment." We know, mate. We know.</div>
+      <span class="timeline-loss">📉 Hawk Tuah'd his savings away</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">January 2025</div>
+      <div class="timeline-title">"Just bought XRP so expect it to plummet"</div>
+      <div class="timeline-desc">At least he's self-aware. Bought XRP. It dropped 4% within hours. Kris Corfield's response: "Best sell mine 😂." The man is a walking, talking inverse ETF.</div>
+      <span class="timeline-loss">📉 The Bishop Indicator™ strikes again</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">June 2025</div>
+      <div class="timeline-title">Mystery Coin: "Looks like a piece of piss"</div>
+      <div class="timeline-desc">"Where can I buy this" — Bishop, upon seeing a coin that literally looked like a piece of piss. The due diligence process: see image → looks weird → invest life savings. Warren Buffett is shaking.</div>
+      <span class="timeline-loss">📉 Literally trying to buy piss</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">November 2025</div>
+      <div class="timeline-title">Bittensor: "When human brains merge with AI"</div>
+      <div class="timeline-desc">"Adam have you heard of bittensor. When our human brains merge with AI apparently bittensor is going to the moon." The man has pivoted from hydrogen to dog coins to meme coins to literal brain-computer interfaces. There is no bottom.</div>
+      <span class="timeline-loss">📉 Brain merge pending</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- Actual Quotes -->
+<section class="quotes-section">
+  <div class="section" style="padding-bottom:0">
+    <h2 class="section-title">💬 Actual Bishmeister Quotes</h2>
+  </div>
+  <div class="quote-grid">
+    <div class="quote-card">
+      <p class="quote-text">"Always sell at all time lows. It's never failed me."</p>
+      <p class="quote-context">— Financial strategy, Nov 2024</p>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">"My baby floki billionaire tokens are up 10%! Do I quit my job now or wait?"</p>
+      <p class="quote-context">— Career planning, Mar 2024</p>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">"I've got no money left to buy anymore anyway, spent it on a wedding instead of crypto 🙄"</p>
+      <p class="quote-context">— Priorities, May 2025</p>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">"How long till the next bull run?"</p>
+      <p class="quote-context">— During the bull run, Apr 2025</p>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">"Can't AI just hurry up and take the world so I can sit at home on UBI?"</p>
+      <p class="quote-context">— Life goals, Jan 2026</p>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">"How much can I sell a lung for so I can buy the dip?"</p>
+      <p class="quote-context">— Organ harvesting for crypto, Nov 2025</p>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">"Sell now and then buy back in, it's a high risk strategy but when have I ever got it wrong?"</p>
+      <p class="quote-context">— Always. Always wrong.</p>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">"This time next year Rodney, I'll be a millionaire 🤡🤡"</p>
+      <p class="quote-context">— Del Boy energy, Dec 2024</p>
+    </div>
+  </div>
+</section>
+
+<!-- The Bishop Portfolio -->
+<section class="portfolio-section">
+  <h2 class="section-title">📊 The Bishop Portfolio Breakdown</h2>
+  <div class="portfolio-pie"></div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#ff3333"></div> Things down 98% (Hydrogen)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#ff6b6b"></div> Meme coins (Baby Floki, Hawk Tuah)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#cc0000"></div> Bought at ATH (Cardano, XRP)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#990000"></div> 18M Shiba (worth a kebab)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#ffaa00"></div> Actual profit (margin of error)</div>
+  </div>
+</section>
+
+<!-- Days Since Last Bad Investment -->
+<section class="counter-section">
+  <p class="counter-label">Days Since Bish's Last Terrible Investment Decision</p>
+  <div class="counter" id="days-counter">0</div>
+  <p class="counter-sub">Record: 0 days (set multiple times)</p>
+</section>
+
+<!-- The Bishop Rules -->
+<section class="rules-section">
+  <h2 class="section-title">📜 The Bishop Rules of Trading</h2>
+
+  <div class="rule">
+    <span class="rule-num">1</span>
+    <p class="rule-text">If it has "baby" in the name, go all in.</p>
+  </div>
+  <div class="rule">
+    <span class="rule-num">2</span>
+    <p class="rule-text">When Adam says "sell half," do nothing. Then cry.</p>
+  </div>
+  <div class="rule">
+    <span class="rule-num">3</span>
+    <p class="rule-text">Always buy the top. It's tradition.</p>
+  </div>
+  <div class="rule">
+    <span class="rule-num">4</span>
+    <p class="rule-text">If a YouTube video says bull run until October, trust it with your life savings.</p>
+  </div>
+  <div class="rule">
+    <span class="rule-num">5</span>
+    <p class="rule-text">When in doubt, ask if you should invest in whatever picture is currently on your screen.</p>
+  </div>
+  <div class="rule">
+    <span class="rule-num">6</span>
+    <p class="rule-text">Diversification means losing money across multiple sectors simultaneously.</p>
+  </div>
+  <div class="rule">
+    <span class="rule-num">7</span>
+    <p class="rule-text">The wedding can wait. Crypto cannot. (He chose the wedding. Rookie.)</p>
+  </div>
+  <div class="rule">
+    <span class="rule-num">8</span>
+    <p class="rule-text">Never check your hydrogen stocks. If you don't look, you haven't lost.</p>
+  </div>
+  <div class="rule">
+    <span class="rule-num">9</span>
+    <p class="rule-text">If all else fails, sell a lung.</p>
+  </div>
+  <div class="rule">
+    <span class="rule-num">10</span>
+    <p class="rule-text">When the AI takes over, collect UBI in Streetly. This is the endgame.</p>
+  </div>
+</section>
+
+<!-- Message from the Group -->
+<section class="group-msg">
+  <h2>A Message From The Crypto Train 🚂</h2>
+  <p>
+    Bish, we love you mate. You're the heart and soul of this group. Without your catastrophic trades, we'd have nothing to talk about between bull runs. You are the entertainment. You are the content. You are the reason we all feel slightly better about our own portfolios.
+    <br><br>
+    From all of us — <span class="names">Adam, Oli, Ross, Matt, Finny, Brad, Rich, Scott, Sam, Greg, Alex, Gustavo, Kris (RIP, left the group)</span> — and of course, <span class="names">Kev 🦈</span> (the AI that just roasted you in a Trump voice).
+    <br><br>
+    Never change. Seriously. We need the content.
+    <br><br>
+    💎🙌 to the moon (or more likely, to zero) 🚀
+  </p>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>Built in 3 minutes by <span class="credit">Kev 🦈</span> — Adam's AI Chief of Staff</p>
+  <p>No Bishops were harmed in the making of this website. His portfolio was already dead.</p>
+  <p style="margin-top: 1rem; color: #333;">© 2026 The Crypto Train | Not Financial Advice (clearly, look at Bish)</p>
+</footer>
+
+<script>
+  // Days counter - always resets to 0
+  const counter = document.getElementById('days-counter');
+  let count = 0;
+  setInterval(() => {
+    count = 0; // Always resets — it's Bish
+    counter.textContent = count;
+  }, 3000);
+
+  // Easter egg: click the counter
+  counter.addEventListener('click', () => {
+    counter.textContent = '😭';
+    setTimeout(() => { counter.textContent = '0'; }, 1000);
+  });
+</script>
+
+</body>
+</html>
